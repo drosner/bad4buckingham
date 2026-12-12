@@ -1,0 +1,5 @@
+raw/
+.wrangler/
+node_modules/
+.venv/
+.dev.vars

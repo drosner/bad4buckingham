@@ -1,0 +1,17 @@
+# bad4buckingham-mailer: sends the website's contact-form submissions to Dave.
+# Reachable only through the Pages project's service binding (no route, no workers.dev).
+# Needs Email Routing on for bad4buckingham.com and the forwarding address verified as an
+# Email Routing destination; with no restriction attribute the binding can still only
+# deliver to verified destinations. The address is the secret FORWARD_TO, not in git:
+#   printf %s "$FORWARD_TO" | npx wrangler secret put FORWARD_TO
+# Deploy: cd mailer && npx wrangler deploy
+name = "bad4buckingham-mailer"
+main = "src/index.js"
+compatibility_date = "2026-05-01"
+workers_dev = false
+
+[[send_email]]
+name = "EMAIL"
+
+[vars]
+FROM = "form@bad4buckingham.com"

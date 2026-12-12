@@ -1,0 +1,11 @@
+# Cloudflare Pages project "bad4buckingham" (bad4buckingham.com + www).
+# Static copy of the former Bluehost WordPress site, built by tools/staticize.py from raw/
+# into public/. Deploy: npx wrangler pages deploy (run from this folder).
+name = "bad4buckingham"
+pages_build_output_dir = "public"
+compatibility_date = "2026-05-01"
+
+# The contact form's mail goes through this Worker (mailer/), which holds send_email.
+[[services]]
+binding = "MAILER"
+service = "bad4buckingham-mailer"
