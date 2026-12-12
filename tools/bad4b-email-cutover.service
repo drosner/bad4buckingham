@@ -1,0 +1,7 @@
+[Unit]
+Description=Move bad4buckingham.com mail from Titan to Cloudflare Email Routing once the zone is active
+OnFailure=telegram-notify@%n.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/drosner/sites/tools/bad4b-email-cutover.py
